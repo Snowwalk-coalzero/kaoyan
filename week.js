@@ -140,9 +140,11 @@
     return st.essayDone + 1 + Math.max(0, k);
   }
 
-  // 政治套数：今天＝已完成 + 1，一天一套（周日整卷也算一套）
+  // 政治套数：今天＝已完成 + 1，一天一套（周日整卷也算一套）；今天没排进块里的不算数
   function polSeqOf(d) {
-    return st.polDone + 1 + Math.max(0, daysFrom(today, d));
+    var n = daysFrom(today, d);
+    if (n <= 0) return st.polDone + 1;
+    return st.polDone + 1 + todayFill.pol + (n - 1);
   }
 
   // ---- 生成某一天 ----
@@ -333,10 +335,12 @@
 
     // 数今天真正排进块里的量，供明天起算用；今天的块被裁掉就不算。
     if (isToday) {
-      todayFill.math = 0; todayFill.essay = 0;
+      todayFill.math = 0; todayFill.essay = 0; todayFill.pol = 0;
       b.forEach(function (x) {
-        if (x.t && x.t.indexOf("数学：") === 0) todayFill.math++;
-        var m = x.t ? x.t.match(/论述第\s*(\d+)(?:、(\d+))?\s*题/) : null;
+        if (!x.t) return;
+        if (x.t.indexOf("数学：") === 0) todayFill.math++;
+        if (/肖八第\s*\d+\s*套/.test(x.t)) todayFill.pol++;
+        var m = x.t.match(/论述第\s*(\d+)(?:、(\d+))?\s*题/);
         if (m) todayFill.essay += m[2] ? 2 : 1;
       });
     }
@@ -406,7 +410,7 @@
   today = new Date(today.getFullYear(), today.getMonth(), today.getDate());
   // 今天实际排进几套数学、几道论述：明天起算的序号只从「真排进今天的」往下走。
   // 否则晚上打开页面时，今天已经排不下的题会被当成做过，明天直接跳过它。
-  var todayFill = { math: 0, essay: 0 };
+  var todayFill = { math: 0, essay: 0, pol: 0 };
   var DAYS = [];
   for (var i = 0; i < 7; i++) DAYS.push(buildDay(addDays(today, i)));
 
@@ -522,7 +526,7 @@
 
   // 进度一改，今天起七天全部重排——这是"实时调整"的那一下
   function rebuild() {
-    todayFill = { math: 0, essay: 0 };
+    todayFill = { math: 0, essay: 0, pol: 0 };
     DAYS = [];
     for (var i = 0; i < 7; i++) DAYS.push(buildDay(addDays(today, i)));
     renderTop(); renderToday(); render();
