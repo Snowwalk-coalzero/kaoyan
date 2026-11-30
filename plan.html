@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f1115">
-<title>25 天总表 · 11.25 → 12.19</title>
+<title>总表 · 到 12.19</title>
 <style>
   :root{
     --bg:#0f1115; --card:#171a21; --card2:#1d212b; --line:#262b38;
@@ -69,15 +69,15 @@
   <header>
     <div class="eyebrow">2027 硕士统考 · 英语一 · 825 矿山压力与岩层控制</div>
     <div class="count">
-      <span class="big" id="days">25</span><span class="unit">天</span>
-      <span class="sub" id="dates">11.25 → 12.19</span>
+      <span class="big" id="days">19</span><span class="unit">天</span>
+      <span class="sub" id="dates">11.30 → 12.19</span>
     </div>
     <div class="small faint">初试 12 月 19、20 两天。这张表按「英语提到和第二主科同等位置」重排过。</div>
   </header>
 
   <div class="sec-title">现在的位置</div>
   <div class="card">
-    <b>英语一：阅读一篇错 3 个，四级没过。</b>这不是“基础差”四个字能概括的事——阅读五题错三，说明句子还没读通，不是选项技巧的问题。所以这 25 天里不碰语法书、不做 1500 篇，只做三件事：<b>单词、精读、作文</b>。
+    <b>英语一：阅读一篇错 3 个，四级没过。</b>这不是“基础差”四个字能概括的事——阅读五题错三，说明句子还没读通，不是选项技巧的问题。所以这 <b id="remainDays">19</b> 天里不碰语法书、不做 1500 篇，只做三件事：<b>单词、精读、作文</b>。
     <div class="target">
       <span class="chip">目标 <b>50–56</b></span>
       <span class="chip">阅读 <b>12/20 题</b></span>
@@ -93,7 +93,7 @@
   <div class="skel">
     <div class="row"><div class="t">06:50–07:20</div><div class="c"><span class="k eng">英</span>单词 30′<div class="n">只背高频 1500 里的词，一天 60 个；三个时段各 10′ 过一遍，别一次背完</div></div></div>
     <div class="row"><div class="t">07:20–08:20</div><div class="c"><span class="k pol">政</span>政治 60′<div class="n">肖八一套选择（每天 50′，当天对答案）；12.04 起换肖四</div></div></div>
-    <div class="row"><div class="t">08:30–11:30</div><div class="c"><span class="k math">数</span>数学 180′<div class="n">15–26 年真题整卷，按考试时间掐，不出去、不查书</div></div></div>
+    <div class="row"><div class="t">08:30–11:30</div><div class="c"><span class="k math">数</span>数学 180′<div class="n">15 年起的真题整卷，按考试时间掐，不出去、不查书</div></div></div>
     <div class="row"><div class="t">13:30–15:00</div><div class="c"><span class="k pro">825</span>论述 90′<div class="n">手写 1–2 题（有课日 1 题），各 25′，写完留 40′ 对书补漏</div></div></div>
     <div class="row"><div class="t">15:15–16:15</div><div class="c"><span class="k eng">英</span>精读 60′<div class="n">真题阅读 1 篇，三遍法（见下）</div></div></div>
     <div class="row"><div class="t">16:30–17:30</div><div class="c"><span class="k math">数</span>错题 60′<div class="n">当天做错的题重做，不抄步骤</div></div></div>
@@ -106,32 +106,32 @@
   <div class="sec-title">三个阶段</div>
 
   <div class="phase open">
-    <div class="ph-head"><span class="nm">一 · 把英语接进日常</span><span class="dt">11.25 – 12.03（9 天）</span><span class="go">收起</span></div>
+    <div class="ph-head"><span class="nm">一 · 把英语接进日常</span><span class="dt" id="ph1dt">11.30 – 12.03（4 天）</span><span class="go">收起</span></div>
     <div class="ph-body">
       <ul>
         <li><b>英语</b>：单词每天 60 词（高频 1500 第一轮 9 天走完）；精读真题阅读每天 1 篇，<b>只做 2005–2012 年的</b>，老题句子长，适合练读通；长难句笔译每天 1 句。</li>
         <li><b>精读三遍法</b>：① 18′ 限时做完，不查词；② 30′ 对答案 → 查生词 → 把错题那一句原文抄下来自己译一遍；③ 隔天早读时回看这篇的错题，只看“我为什么选错”。</li>
-        <li><b>数学</b>：09–14 已做完；15 年起的十二套一天一套，有课的日子半套；做完当天对答案，错题按题型归类。<span class="tag">别追新题量</span></li>
-        <li><b>825</b>：论述 26 题第一轮手写到第 16 题（11.26 从第 5 题起）；名词第 1–4 章滚动口述。</li>
-        <li><b>政治</b>：肖八第 6–8 套做完，错题当天分类。</li>
+        <li><b>数学</b>：<span id="ph1math">已做完 09–14 年卷；15–18 年卷一天一套，有课的日子半套；做完当天对答案，错题按题型归类。</span><span class="tag">别追新题量</span></li>
+        <li><b>825</b>：论述<span id="ph1essay">第 5–9 题</span>第一轮手写（有课 1 题、无课 2 题）；名词第 1–4 章滚动口述。</li>
+        <li><b>政治</b>：<span id="ph1pol">肖八第 6–8 套做完</span>，错题当天分类。</li>
       </ul>
     </div>
   </div>
 
   <div class="phase">
-    <div class="ph-head"><span class="nm">二 · 作文和提分</span><span class="dt">12.04 – 12.13（10 天）</span><span class="go">展开</span></div>
+    <div class="ph-head"><span class="nm">二 · 作文和提分</span><span class="dt" id="ph2dt">12.04 – 12.13（10 天）</span><span class="go">展开</span></div>
     <div class="ph-body">
       <ul>
         <li><b>英语</b>：单词只滚错词本（20′）；精读换成 <b>2013–2019 真题阅读</b>，每天 1 篇；<b>作文隔天一篇</b>——小作文 5 类各写一遍（书信／通知／告示／推荐／建议），大作文用 3 个万能框架（图画描述 → 原因 2 条 → 建议 1 条），每篇必须手写、限时 25′；新题型隔天 1 篇。</li>
-        <li><b>数学</b>：23–26 年真题接上，一天一套；限时整套，做完当天归类错题。</li>
-        <li><b>825</b>：论述第一轮 12.09 收口第 26 题（第 17–26 题在这十天里写完）；之后转二轮，只写提纲＋关键图，控制在 15′ 一题；名词全册滚动，每天 30 条。</li>
+        <li><b>数学</b>：<span id="ph2math">19–26 年真题接上，一天一套</span>；限时整套，做完当天归类错题。</li>
+        <li><b>825</b>：<span id="ph2essay">论述第一轮 12.13 收口第 26 题（第 10–26 题在这段时间里写完）</span>；之后转二轮，只写提纲＋关键图，控制在 15′ 一题；名词全册滚动，每天 30 条。</li>
         <li><b>政治</b>：大题框架 12 个背熟；肖四到了立刻切肖四。</li>
       </ul>
     </div>
   </div>
 
   <div class="phase">
-    <div class="ph-head"><span class="nm">三 · 收口</span><span class="dt">12.14 – 12.18（5 天）</span><span class="go">展开</span></div>
+    <div class="ph-head"><span class="nm">三 · 收口</span><span class="dt" id="ph3dt">12.14 – 12.18（5 天）</span><span class="go">展开</span></div>
     <div class="ph-body">
       <ul>
         <li><b>英语</b>：作文默写（大小各 2 篇，掐 25′）；真题阅读每天 1 篇保持手感；单词只过错词本。</li>
@@ -171,8 +171,79 @@
   var EXAM = new Date(2026, 11, 19);
   var now = new Date();
   var d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  var days = Math.round((EXAM - d0) / 86400000);
-  if (days > 0) document.getElementById("days").textContent = days;
+
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  function iso(d){ return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function md(d){ return (d.getMonth() + 1) + "." + pad(d.getDate()); }
+  function add(d, n){ return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function span(a, b){ return Math.round((b - a) / 86400000); }
+  function set(id, txt){ var el = document.getElementById(id); if (el) el.textContent = txt; }
+
+  // 与 week.js 的 CLASS_WEEKS 对齐：这几天有课（周一/周二/周三第 13 周，周一周二第 14、15 周）
+  var HAS_CLASS = {
+    "2026-11-30":1, "2026-12-01":1, "2026-12-02":1,
+    "2026-12-07":1, "2026-12-08":1, "2026-12-14":1, "2026-12-15":1
+  };
+  function isClass(d){ return !!HAS_CLASS[iso(d)]; }
+  function essayPer(d){ var w = d.getDay(); return (w === 0 || w === 6) ? 2 : (isClass(d) ? 1 : 2); }
+  function mathPer(d){ return d.getDay() === 0 ? 0 : 1; }
+  function sum(from, to, fn){ var n = 0; for (var d = new Date(from); d <= to; d = add(d, 1)) n += fn(d); return n; }
+
+  var st = {};
+  try { st = JSON.parse(localStorage.getItem("kaoyan-week-v1") || "{}") || {}; } catch (e) {}
+  var mathDone  = typeof st.mathDone  === "number" ? st.mathDone  : 6;
+  var polDone   = typeof st.polDone   === "number" ? st.polDone   : 5;
+  var essayDone = typeof st.essayDone === "number" ? st.essayDone : 4;
+
+  // 与 week.js 一致：数学/论述都从「今天 + 已完成量」起算，中断不跳
+  function mathYearAt(d){ var k = 0; for (var x = new Date(d0); x < d; x = add(x, 1)) if (x.getDay() !== 0) k++; return 2009 + mathDone + k; }
+  function essayAt(d){ var k = 0; for (var x = new Date(d0); x < d; x = add(x, 1)) k += essayPer(x); return essayDone + 1 + k; }
+
+  var left = Math.max(0, span(d0, EXAM));
+  set("days", left);
+  set("dates", md(d0) + " → 12.19");
+  set("remainDays", left);
+
+  // 阶段一 11.30–12.03
+  var p1s = d0 > new Date(2026, 10, 30) ? d0 : new Date(2026, 10, 30);
+  var p1e = new Date(2026, 11, 3);
+  if (p1s > p1e) {
+    set("ph1dt", "已过");
+    set("ph1math", "阶段已过，不用再看。");
+    set("ph1essay", "阶段已过");
+    set("ph1pol", "阶段已过");
+  } else {
+    set("ph1dt", md(p1s) + " – " + md(p1e) + "（" + (span(p1s, p1e) + 1) + " 天）");
+    var m1 = mathYearAt(p1s), m1e = Math.min(2026, m1 + sum(p1s, p1e, mathPer) - 1);
+    if (m1 > 2026) set("ph1math", "真题已全部收口，转错题回看。");
+    else if (mathDone === 0) set("ph1math", m1 + "–" + m1e + " 年卷一天一套，有课的日子半套；做完当天对答案，错题按题型归类。");
+    else set("ph1math", "已做完 09–" + String(2008 + mathDone).slice(2) + " 年卷；" + m1 + "–" + m1e + " 年卷一天一套，有课的日子半套；做完当天对答案，错题按题型归类。");
+    var e1 = essayAt(p1s), e1e = Math.min(26, e1 + sum(p1s, p1e, essayPer) - 1);
+    set("ph1essay", e1 > 26 ? "26 题已收口，转提纲抽背" : "第 " + e1 + "–" + e1e + " 题");
+    var q1 = polDone + 1, q1e = Math.min(8, q1 + span(p1s, p1e));
+    set("ph1pol", q1 > 8 ? "肖八已收口，转错题回看" : "肖八第 " + q1 + "–" + q1e + " 套做完");
+  }
+
+  // 阶段二 12.04–12.13
+  var p2s0 = new Date(2026, 11, 4), p2e = new Date(2026, 11, 13);
+  var p2s = d0 > p2s0 ? d0 : p2s0;
+  if (p2s > p2e) {
+    set("ph2dt", "已过");
+    set("ph2math", "阶段已过，不用再看。");
+    set("ph2essay", "阶段已过。");
+  } else {
+    set("ph2dt", md(p2s) + " – " + md(p2e) + "（" + (span(p2s, p2e) + 1) + " 天）");
+    var m2 = mathYearAt(p2s), m2e = Math.min(2026, m2 + sum(p2s, p2e, mathPer) - 1);
+    set("ph2math", m2 > 2026 ? "真题已全部收口，转错题二轮。" : (m2 + "–" + m2e + " 年真题接上，一天一套"));
+    var e2 = essayAt(p2s), e2e = Math.min(26, e2 + sum(p2s, p2e, essayPer) - 1);
+    set("ph2essay", e2 > 26 ? "论述第一轮已收口，转二轮提纲" : ("论述第一轮 " + md(p2e) + " 收口第 " + e2e + " 题（第 " + e2 + "–" + e2e + " 题在这段时间里写完）"));
+  }
+
+  // 阶段三 12.14–12.18
+  var p3s0 = new Date(2026, 11, 14), p3e = new Date(2026, 11, 18);
+  var p3s = d0 > p3s0 ? d0 : p3s0;
+  if (p3s > p3e) set("ph3dt", "已过");
+  else set("ph3dt", md(p3s) + " – " + md(p3e) + "（" + (span(p3s, p3e) + 1) + " 天）");
 
   var heads = document.querySelectorAll(".ph-head");
   for (var i = 0; i < heads.length; i++){
