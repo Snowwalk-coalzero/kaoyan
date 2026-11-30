@@ -175,7 +175,7 @@
   </section>
 
   <section>
-    <div class="sec-head"><h2>四科 · 分数与知识点</h2><span class="tag"><a href="plan.html" style="color:var(--red)">25 天总表 →</a> · <a href="week.html" style="color:var(--green)">一周计划 →</a> · <a href="words.html" style="color:var(--amber)">单词 →</a> · <a href="pro.html" style="color:var(--amber)">825 刷题 →</a> · <a href="terms.html" style="color:var(--blue)">名词手册 →</a> · <a href="qa.html" style="color:var(--green)">简答论述 →</a></span></div>
+    <div class="sec-head"><h2>四科 · 分数与知识点</h2><span class="tag"><a href="plan.html" style="color:var(--red)">总表 →</a> · <a href="week.html" style="color:var(--green)">一周计划 →</a> · <a href="words.html" style="color:var(--amber)">单词 →</a> · <a href="pro.html" style="color:var(--amber)">825 刷题 →</a> · <a href="terms.html" style="color:var(--blue)">名词手册 →</a> · <a href="qa.html" style="color:var(--green)">简答论述 →</a></span></div>
     <div id="subjects"></div>
   </section>
 
@@ -192,7 +192,7 @@
       <input type="file" id="fileImport" accept=".json,application/json" style="display:none">
       <button class="btn ghost" id="btnReset">重置</button>
     </div>
-    <div style="margin-top:12px" class="faint">25 天不是还剩 25 天，是只有 25 天。</div>
+    <div style="margin-top:12px" class="faint" id="footDays">19 天不是还剩 19 天，是只有 19 天。</div>
   </footer>
 </div>
 <div class="toast" id="toast"></div>
@@ -349,6 +349,8 @@
     var t = new Date();
     document.getElementById("todayTag").textContent =
       t.getFullYear()+"."+pad(t.getMonth()+1)+"."+pad(t.getDate()) + " 周" + DAY_NAMES[t.getDay()];
+    var fd = document.getElementById("footDays");
+    if (fd) fd.textContent = diff >= 0 ? (diff + " 天不是还剩 " + diff + " 天，是只有 " + diff + " 天。") : "今天考试。";
   }
 
   // ---------- 今日课表与空闲 ----------
