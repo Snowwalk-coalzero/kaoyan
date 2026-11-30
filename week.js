@@ -112,8 +112,10 @@
   // 这样点一次 +1，今天起七天整体顺延：少做一天不跳套，多做一天就提前。
   // 不用固定起算日：固定日期 + 累计常数，一旦中断就会跳过没做的年份/题号。
   function mathSeqOf(d) {
-    var n = daysFrom(today, d), k = 0;
-    for (var i = 0; i < n; i++) if (addDays(today, i).getDay() !== 0) k++;
+    var n = daysFrom(today, d);
+    if (n <= 0) return 0;
+    var k = todayFill.math;
+    for (var i = 1; i < n; i++) if (addDays(today, i).getDay() !== 0) k++;
     return Math.max(0, k);
   }
 
@@ -131,8 +133,10 @@
     return classesLeft(d).length ? 1 : 2;
   }
   function essaySeqOf(d) {
-    var n = daysFrom(today, d), k = 0;
-    for (var i = 0; i < n; i++) k += essayPerDay(addDays(today, i));
+    var n = daysFrom(today, d);
+    if (n <= 0) return st.essayDone + 1;
+    var k = todayFill.essay;
+    for (var i = 1; i < n; i++) k += essayPerDay(addDays(today, i));
     return st.essayDone + 1 + Math.max(0, k);
   }
 
@@ -327,6 +331,16 @@
       b = b.filter(function (x) { return toMin(x.e) > nowM; });
     }
 
+    // 数今天真正排进块里的量，供明天起算用；今天的块被裁掉就不算。
+    if (isToday) {
+      todayFill.math = 0; todayFill.essay = 0;
+      b.forEach(function (x) {
+        if (x.t && x.t.indexOf("数学：") === 0) todayFill.math++;
+        var m = x.t ? x.t.match(/论述第\s*(\d+)(?:、(\d+))?\s*题/) : null;
+        if (m) todayFill.essay += m[2] ? 2 : 1;
+      });
+    }
+
     return { d: d, n: n, ph: ph, name: weekName(d), blocks: b, dropped: dropped, doneKs: doneKs };
   }
 
@@ -390,6 +404,9 @@
   var st = load();
   var today = new Date();
   today = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  // 今天实际排进几套数学、几道论述：明天起算的序号只从「真排进今天的」往下走。
+  // 否则晚上打开页面时，今天已经排不下的题会被当成做过，明天直接跳过它。
+  var todayFill = { math: 0, essay: 0 };
   var DAYS = [];
   for (var i = 0; i < 7; i++) DAYS.push(buildDay(addDays(today, i)));
 
@@ -505,6 +522,7 @@
 
   // 进度一改，今天起七天全部重排——这是"实时调整"的那一下
   function rebuild() {
+    todayFill = { math: 0, essay: 0 };
     DAYS = [];
     for (var i = 0; i < 7; i++) DAYS.push(buildDay(addDays(today, i)));
     renderTop(); renderToday(); render();
