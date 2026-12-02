@@ -192,7 +192,9 @@
   var st = {};
   try { st = JSON.parse(localStorage.getItem("kaoyan-week-v1") || "{}") || {}; } catch (e) {}
   var mathDone  = typeof st.mathDone  === "number" ? st.mathDone  : 6;
-  var polDone   = typeof st.polDone   === "number" ? st.polDone   : 5;
+  var polDone   = typeof st.polDone   === "number" ? st.polDone   : 7;
+  // 与 week.js 的 v<7 迁移保持一致：2026-12-01 只做了肖八第 7 套，政治从第 7 套算起
+  if (!st.v || st.v < 7) polDone = Math.max(polDone, 7);
   var essayDone = typeof st.essayDone === "number" ? st.essayDone : 4;
 
   // 与 week.js 一致：数学/论述都从「今天 + 已完成量」起算，中断不跳
@@ -221,7 +223,7 @@
     var e1 = essayAt(p1s), e1e = Math.min(26, e1 + sum(p1s, p1e, essayPer) - 1);
     set("ph1essay", e1 > 26 ? "26 题已收口，转提纲抽背" : "第 " + e1 + "–" + e1e + " 题");
     var q1 = polDone + 1, q1e = Math.min(8, q1 + span(p1s, p1e));
-    set("ph1pol", q1 > 8 ? "肖八已收口，转错题回看" : "肖八第 " + q1 + "–" + q1e + " 套做完");
+    set("ph1pol", q1 > 8 ? "肖八已收口，转错题回看" : (q1 === q1e ? "肖八第 " + q1 + " 套做完" : "肖八第 " + q1 + "–" + q1e + " 套做完"));
   }
 
   // 阶段二 12.04–12.13
