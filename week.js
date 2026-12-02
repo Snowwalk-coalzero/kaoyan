@@ -355,7 +355,7 @@
     var out = {
       checks: s.checks || {},
       mathDone: typeof s.mathDone === "number" ? s.mathDone : 6,
-      polDone: typeof s.polDone === "number" ? s.polDone : 5,
+      polDone: typeof s.polDone === "number" ? s.polDone : 7,
       essayDone: typeof s.essayDone === "number" ? s.essayDone : 4,
       miles: s.miles || {},
       doneDay: (s.doneDay && typeof s.doneDay === "object" && s.doneDay.k) ? s.doneDay : { date: "", k: {} },
@@ -389,6 +389,14 @@
     if (out.v < 6) {
       out.doneDay = { date: "2026-11-26", k: { "单词": 1, "第 6 套": 1 } };
       out.v = 6;
+      out.ts = Date.now();
+      try { localStorage.setItem(KEY, JSON.stringify(out)); } catch (e) {}
+    }
+    // 2026-12-02 11:18 博士口径：12.01 只做了肖八第 7 套选择 + 单词，其余被 CAD 作业占掉。
+    // 政治按第 7 套收口，今天排第 8 套把肖八做完；数学、论述没动，不碰。
+    if (out.v < 7) {
+      out.polDone = Math.max(out.polDone || 0, 7);
+      out.v = 7;
       out.ts = Date.now();
       try { localStorage.setItem(KEY, JSON.stringify(out)); } catch (e) {}
     }
