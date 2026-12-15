@@ -171,6 +171,10 @@
     var tno = ((n - 1) % 4) + 1;
     var polSet = polSeqOf(d);
     var polNew = polSet <= TOTAL_POL;
+    // 考前最后三天：博士 2026-12-13 定，2024/2025/2026 三套整卷，一天一套；12.17–18 只回错题。
+    var md = ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+    var examYr = d.getFullYear() === 2026 && ({ "12-14": 2024, "12-15": 2025, "12-16": 2026 })[md] || 0;
+    var examRecover = d.getFullYear() === 2026 && (md === "12-17" || md === "12-18");
     // 认「已完成量」而不是日历：肖八没做完就还排肖八，做完转错题，12.14 进冲刺期才换肖四
     var polT = ph === 2 ? "政治：肖四选择 1 套 + 错题回看"
       : (polNew ? "政治：背考点 30′ + 肖八第 " + polSet + " 套（限时 50′）" : "政治：肖八错题回看 + 考点串");
@@ -272,7 +276,11 @@
       mk("06:50", "07:20", "eng", wordT, "words.html 第 " + unit + " 单元，三秒判定");
       // 今天已经错过 8:30：上午做前半，晚上补后半 + 批改；仍然算一套，不拆成两天
       var lateSat = isToday && nowM > toMin("08:30") && nowM < toMin("11:30") && mathNew;
-      if (lateSat) {
+      if (md === "12-19") {
+        mk("08:30", "09:30", "math", "数学：今天考试，不碰新卷；考前只翻公式纸", "进考场前 30′，别再做题");
+      } else if (examRecover) {
+        mk("08:30", "11:30", "math", "数学：错题本回看 + 公式默写", "真题到此为止；只看错因和你当时没写出的那一步");
+      } else if (lateSat) {
         mk(hhmm(nowM), "11:30", "math", "数学：" + mathYear + " 年卷前半（选择填空）", "掐 80′，到点停；剩下的大题晚上补");
       } else {
         mk("08:30", "11:30", "math", mathNew ? ("数学：" + mathYear + " 年卷整卷模考") : "数学：错题重做成卷（170′）", mathNew ? "170′，按考试时间，不出去、不查书" : "真题已收口；从错题本挑同类题成组重做，掐时间");
@@ -299,7 +307,11 @@
       function T3(k, t, note, dur, seg) { if (skipDone(t)) return; free.push({ k: k, t: t, note: note, dur: dur, seg: seg || 0 }); }
       T3("eng", wordT, wordN, 30, 0);
       T3("pol", polT, polNote, 50, 0);
-      if (ph === 2) {
+      if (examYr) {
+        T3("math", "数学：" + examYr + " 年卷整卷（考前模考，170′）", "手写、不查书、按考试时间；到点停，不追", 170, 0);
+      } else if (examRecover) {
+        T3("math", "数学：错题本回看 + 公式默写", "真题到此为止；只看错因和你当时没写出的那一步", 90, 0);
+      } else if (ph === 2) {
         T3("math", mathNew ? ("数学：" + mathYear + " 年卷（90′ 压缩：选择填空 + 前两大题）") : "数学：错题本回看 + 公式默写", mathNew ? "只保手感，到点停，不追整卷" : "只看错因和你当时没写出的那一步", 90, 0);
       } else if (mathNew) {
         T3("math", isToday ? ("数学：" + mathYear + " 年卷半套（选择填空 + 前两大题）") : ("数学：" + mathYear + " 年卷限时一套"),
@@ -324,7 +336,9 @@
       function T(k, t, note, dur) { if (skipDone(t)) return; tasks.push({ k: k, t: t, note: note, dur: dur }); }
       T("eng", wordT, wordN, 30);
       T("pol", polT, polNote, 50);
-      if (mathNew) T("math", "数学：" + mathYear + " 年卷半套（选择填空 + 前两大题）", "有课只能切着做，85′ 到点停", 85);
+      if (examYr) T("math", "数学：" + examYr + " 年卷整卷（考前模考）", "170′，手写不查书；到点停", 170);
+      else if (examRecover) T("math", "数学：错题本回看 + 公式默写", "只看错因和你当时没写出的那一步", 60);
+      else if (mathNew) T("math", "数学：" + mathYear + " 年卷半套（选择填空 + 前两大题）", "有课只能切着做，85′ 到点停", 85);
       else T("math", "数学：错题本回看 1 节", "真题已排完；只看错因和你当时没写出的那一步", 60);
       T("pro", essayNew ? ("825 手写：论述第 " + spk1 + " 题") : "825 二轮：提纲抽背", "25′ 写完再对图查漏项", 30);
       T("eng", ph === 2 ? "英语：大作文默写 1 篇（限时 25′）" : "英语：精读 1 篇（" + paper + " Text " + tno + "）",

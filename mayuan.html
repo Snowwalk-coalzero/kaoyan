@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<title>肖四马原分析题 · 背诵</title>
+<style>
+  :root{
+    --bg:#0f1115; --card:#171a21; --card2:#1d212b; --line:#262b38;
+    --text:#e9ecf3; --dim:#8a92a6; --faint:#5d6579;
+    --amber:#e0a458; --green:#5fb47a; --red:#e06c6c; --blue:#6aa6e0;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:15px; line-height:1.65;
+    padding:0 0 env(safe-area-inset-bottom);
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:16px 16px 40px;}
+  a{color:var(--amber);text-decoration:none;}
+  .muted{color:var(--dim);} .faint{color:var(--faint);}
+
+  header{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px;}
+  .row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+  .back{font-size:13px;color:var(--dim);}
+  .eyebrow{font-size:12px;letter-spacing:.1em;color:var(--faint);margin-left:auto;}
+  .prog-bar{height:6px;background:var(--card2);border-radius:99px;overflow:hidden;}
+  .prog-bar i{display:block;height:100%;width:0;background:var(--green);border-radius:99px;transition:width .25s;}
+  .prog-txt{display:flex;justify-content:space-between;font-size:12px;color:var(--faint);margin-top:5px;}
+
+  .tools{display:flex;gap:8px;margin-bottom:10px;}
+  .search{
+    flex:1;background:var(--card2);border:1px solid var(--line);color:var(--text);
+    border-radius:10px;padding:9px 12px;font-size:14px;color-scheme:dark;min-width:0;
+  }
+  .search:focus{outline:none;border-color:var(--amber);}
+  .btn{
+    background:var(--card2);border:1px solid var(--line);color:var(--dim);
+    border-radius:10px;padding:9px 12px;font-size:13px;cursor:pointer;white-space:nowrap;
+    font-family:inherit;
+  }
+  .btn:active{transform:scale(.98);}
+  .btn.on{color:var(--amber);border-color:rgba(224,164,88,.5);background:rgba(224,164,88,.12);}
+  .btn-primary{background:var(--amber);border-color:var(--amber);color:#0f1115;font-weight:600;}
+  .btn-good{background:rgba(95,180,122,.16);border-color:rgba(95,180,122,.55);color:var(--green);}
+  .btn-bad{background:rgba(224,108,108,.14);border-color:rgba(224,108,108,.5);color:var(--red);}
+
+  .filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;}
+  .chip{
+    background:var(--card2);border:1px solid var(--line);color:var(--dim);
+    border-radius:99px;padding:4px 11px;font-size:12.5px;cursor:pointer;
+  }
+  .chip.on{background:rgba(224,164,88,.14);border-color:rgba(224,164,88,.5);color:var(--amber);}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden;}
+  .card.known{border-color:rgba(95,180,122,.35);}
+  .card-head{display:flex;align-items:flex-start;gap:9px;padding:12px 13px;cursor:pointer;}
+  .card-head .no{
+    font-size:11px;color:var(--faint);width:84px;flex:none;padding-top:2px;
+    font-variant-numeric:tabular-nums;line-height:1.5;
+  }
+  .card-head .q{flex:1;font-size:14.5px;font-weight:500;line-height:1.55;white-space:pre-wrap;}
+  .card.known .card-head .q{color:var(--dim);}
+  .card-head .arrow{color:var(--faint);font-size:11px;transition:transform .18s;padding-top:4px;}
+  .card.open .card-head .arrow{transform:rotate(90deg);}
+  .mark{
+    flex:none;font-size:11.5px;padding:3px 9px;border-radius:99px;
+    border:1px solid var(--line);color:var(--faint);background:transparent;cursor:pointer;font-family:inherit;
+  }
+  .mark.on{color:#0f1115;background:var(--green);border-color:var(--green);}
+  .card-body{display:none;padding:0 13px 14px;border-top:1px dashed var(--line);margin:0 13px;}
+  .card.open .card-body{display:block;}
+  .pts{margin:12px 0 0;padding:0;list-style:none;counter-reset:pt;}
+  .pts li{
+    counter-increment:pt; position:relative; padding:7px 0 7px 26px;
+    font-size:14px; line-height:1.75; color:var(--text); white-space:pre-line;
+  }
+  .pts li::before{
+    content:counter(pt); position:absolute; left:0; top:9px;
+    width:18px; height:18px; border-radius:50%; background:var(--card2);
+    color:var(--dim); font-size:11px; text-align:center; line-height:18px;
+  }
+  .kws{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+  .kw{
+    font-size:12px;padding:2px 8px;border-radius:6px;
+    background:rgba(95,180,122,.12);color:var(--green);
+    border:1px solid rgba(95,180,122,.3);
+  }
+  .tip{
+    font-size:12.5px;color:var(--dim);
+    border-left:2px solid var(--amber);padding-left:9px;margin-top:11px;line-height:1.6;
+  }
+  .empty{color:var(--faint);font-size:13px;padding:20px 0;text-align:center;}
+
+  footer{border-top:1px solid var(--line);margin-top:26px;padding-top:14px;font-size:12px;color:var(--faint);}
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
+    background:#262b38;border:1px solid #333a4a;color:var(--text);
+    padding:8px 16px;border-radius:99px;font-size:13px;opacity:0;
+    transition:.2s;pointer-events:none;z-index:9;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  /* ---- 自测 ---- */
+  .quiz{
+    position:fixed;inset:0;background:var(--bg);z-index:20;display:none;
+    flex-direction:column;
+    padding:14px max(16px, calc(50vw - 340px)) calc(14px + env(safe-area-inset-bottom));
+  }
+  .quiz.show{display:flex;}
+  .quiz-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+  .quiz-top .btn{padding:6px 12px;font-size:12.5px;}
+  .q-prog{font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums;}
+  .quiz-body{flex:1;display:flex;flex-direction:column;justify-content:center;overflow:auto;padding-bottom:8px;}
+  .q-no{font-size:12px;color:var(--faint);letter-spacing:.05em;margin-bottom:8px;}
+  .q-question{font-size:19px;font-weight:600;line-height:1.55;white-space:pre-wrap;}
+  .q-answer{margin-top:16px;display:none;}
+  .q-answer.show{display:block;}
+  .q-answer .pts li{font-size:14px;line-height:1.8;}
+  .q-done{font-size:15px;line-height:2;display:none;}
+  .q-done b{color:var(--green);font-weight:600;}
+  .q-done i{color:var(--red);font-style:normal;font-weight:600;}
+  .quiz-foot{display:flex;gap:9px;padding-top:12px;}
+  .quiz-foot .btn{flex:1;padding:13px;font-size:14px;text-align:center;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="row">
+      <a class="back" href="index.html">‹ 回看板</a>
+      <a class="back" href="week.html" style="color:var(--green);margin-left:10px">一周计划 →</a>
+      <span class="eyebrow">肖四 · 马原分析题</span>
+    </div>
+    <div class="prog-bar"><i id="progFill"></i></div>
+    <div class="prog-txt"><span id="progTxt">0 / 0 背会了</span><span id="leftTxt"></span></div>
+  </header>
+
+  <div class="tools">
+    <input class="search" id="search" placeholder="搜题目、答案里的字" autocomplete="off">
+    <button class="btn" id="btnOpen">全展开</button>
+    <button class="btn" id="btnQuiz">自测</button>
+  </div>
+
+  <div class="filters" id="filters"></div>
+
+  <div id="list"></div>
+
+  <footer>
+    <div>点「标背会」记下这一问；背会了的会进进度条。</div>
+    <div style="margin-top:6px">记录存在这台设备上，自动同步。</div>
+  </footer>
+</div>
+
+<div class="quiz" id="quiz">
+  <div class="quiz-top">
+    <span class="q-prog" id="qProg">0 / 0</span>
+    <button class="btn" id="qClose">退出</button>
+  </div>
+  <div class="quiz-body">
+    <div class="q-no" id="qNo"></div>
+    <div class="q-question" id="qQuestion"></div>
+    <div class="q-answer" id="qAnsBox">
+      <ol class="pts" id="qPts"></ol>
+      <div id="qKws"></div>
+      <div class="tip" id="qTip"></div>
+    </div>
+    <div class="q-done" id="qDone"></div>
+  </div>
+  <div class="quiz-foot">
+    <button class="btn btn-primary" id="qShow">看答案</button>
+    <button class="btn btn-good" id="qRight" style="display:none">背会了</button>
+    <button class="btn btn-bad" id="qWrong" style="display:none">没背会</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="sync.js"></script>
+<script src="mayuan-data.js"></script>
+<script src="mayuan.js"></script>
+</body>
+</html>
